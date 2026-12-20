@@ -1,8 +1,9 @@
 node_modules/
-.DS_Store
+dist/
+data/
+backups/
 .env
-.env.local
+.DS_Store
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# the previous (pre-redesign) version, kept only until you delete it
+_old_version/

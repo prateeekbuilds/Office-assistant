@@ -3,71 +3,72 @@
 @tailwind utilities;
 
 :root {
-  --ledger: #7A1F2B;
-  --ledger-dark: #56131C;
-  --paper: #F7F3EB;
-  --paper-card: #FFFDF9;
-  --paper-line: #E5DAC7;
-  --paper-subtle: #FAF6EF;
-  --ink: #1F1D1A;
-  --ink-secondary: #5C5549;
-  --ink-muted: #877F70;
-  --brass: #B08D57;
-  --brass-dark: #8F6F3A;
-  --brass-bg: #FBF6EC;
-  --stamp-green: #246B43;
-  --ochre: #C07421;
-  --due-red: #A8222E;
+  --bg: 246 244 239;
+  --surface: 255 255 255;
+  --sunken: 241 238 231;
+  --line: 227 222 211;
+  --ink: 22 29 46;
+  --muted: 104 112 128;
+  --brand: 15 29 56;
+  --brand-ink: 255 255 255;
+  --accent: 184 134 59;
+  --ok: 21 128 90;
+  --warn: 194 112 8;
+  --bad: 190 52 52;
+  --info: 37 99 190;
+  color-scheme: light;
 }
-
 .dark {
-  --ledger: #A03342;
-  --ledger-dark: #3F0E15;
-  --paper: #161514;
-  --paper-card: #201E1B;
-  --paper-line: #38342E;
-  --paper-subtle: #272421;
-  --ink: #EDE8DE;
-  --ink-secondary: #BDB5A4;
-  --ink-muted: #8E8676;
-  --brass: #D4AB6E;
-  --brass-dark: #F0CF96;
-  --brass-bg: #2B2317;
+  --bg: 12 17 28;
+  --surface: 20 27 42;
+  --sunken: 15 21 34;
+  --line: 40 49 70;
+  --ink: 232 235 243;
+  --muted: 148 158 178;
+  --brand: 201 154 75;
+  --brand-ink: 18 18 18;
+  --accent: 201 154 75;
+  --ok: 52 190 140;
+  --warn: 240 165 60;
+  --bad: 240 110 110;
+  --info: 110 165 245;
+  color-scheme: dark;
 }
 
-body {
-  background-color: var(--paper);
-  color: var(--ink);
-  background-image: linear-gradient(var(--paper-line) 1px, transparent 1px);
-  background-size: 100% 32px;
-  background-attachment: local;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  min-height: 100vh;
+html, body, #root { height: 100%; }
+body { @apply bg-bg font-sans text-ink antialiased; font-feature-settings: 'cv11', 'ss01'; }
+::selection { background: rgb(var(--accent) / 0.3); }
+h1, h2, h3 { text-wrap: balance; }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70
+      outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25 disabled:opacity-60;
+  }
+  select.input { @apply pr-8; }
+  textarea.input { @apply min-h-[84px] resize-y leading-relaxed; }
+  .card { @apply rounded-xl border border-line bg-surface shadow-card; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted; }
+  .th { @apply px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-muted; }
+  .td { @apply px-4 py-3 align-middle; }
+  .link { @apply font-medium text-ink underline decoration-accent/50 decoration-2 underline-offset-2 hover:decoration-accent; }
+  .kbd { @apply rounded border border-line bg-sunken px-1.5 py-0.5 font-mono text-[10px] text-muted; }
 }
 
-/* Custom scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--paper-subtle);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--paper-line);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--brass);
-}
-
+/* Print: show only the element marked .print-area */
 @media print {
-  body {
-    background: #FFF !important;
-    color: #000 !important;
-    background-image: none !important;
-  }
-  .no-print {
-    display: none !important;
-  }
+  body * { visibility: hidden !important; }
+  .print-area, .print-area * { visibility: visible !important; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; color: #000 !important; box-shadow: none !important; border: 0 !important; }
+  .no-print { display: none !important; }
+  @page { margin: 14mm; }
 }
+
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.anim-pop { animation: pop .16s ease-out; }
+.anim-fade { animation: fade .15s ease-out; }
+.anim-slide { animation: slide .18s ease-out; }
+@media (prefers-reduced-motion: reduce) { .anim-pop, .anim-fade, .anim-slide { animation: none; } }

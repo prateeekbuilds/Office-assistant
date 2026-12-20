@@ -1,47 +1,27 @@
 /** @type {import('tailwindcss').Config} */
+const v = (n) => `rgb(var(--${n}) / <alpha-value>)`;
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        ledger: {
-          DEFAULT: '#7A1F2B',
-          dark: '#56131C',
-          light: '#9B2E3D',
-          soft: '#F9EBEB'
-        },
-        brass: {
-          DEFAULT: '#B08D57',
-          dark: '#8F6F3A',
-          light: '#DFCA9B',
-          bg: '#FBF6EC'
-        },
-        paper: {
-          DEFAULT: '#F7F3EB',
-          card: '#FFFDF9',
-          line: '#E5DAC7',
-          subtle: '#FAF6EF'
-        },
-        stamp: {
-          green: '#246B43',
-          greenBg: '#E8F3ED'
-        },
-        ochre: {
-          DEFAULT: '#C07421',
-          bg: '#FCF2E3'
-        }
+        bg: v('bg'), surface: v('surface'), sunken: v('sunken'), line: v('line'),
+        ink: v('ink'), muted: v('muted'),
+        brand: v('brand'), 'brand-ink': v('brand-ink'), accent: v('accent'),
+        ok: v('ok'), warn: v('warn'), bad: v('bad'), info: v('info'),
+        side: '#0d1930',
       },
       fontFamily: {
-        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
-        display: ['"Cinzel"', '"Source Serif 4"', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace']
-      }
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'Cambria', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      boxShadow: {
+        card: '0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06)',
+        pop: '0 12px 32px -8px rgb(16 24 40 / 0.25)',
+      },
     },
   },
   plugins: [],
-}
+};

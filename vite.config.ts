@@ -1,17 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { viteSingleFile } from 'vite-plugin-singlefile';
 
+// Dev: Vite on :5173 proxies /api to the Express server on :4000.
+// Prod: `npm run build` writes dist/, which Express serves directly.
 export default defineConfig({
-  plugins: [react(), viteSingleFile()],
-  server: {
-    port: 3000,
-    open: false
-  },
-  build: {
-    target: 'esnext',
-    assetsInlineLimit: 100000000,
-    chunkSizeWarningLimit: 100000000,
-    cssCodeSplit: false
-  }
+  plugins: [react()],
+  server: { port: 5173, proxy: { '/api': 'http://127.0.0.1:4000' } },
+  build: { outDir: 'dist', sourcemap: false, chunkSizeWarningLimit: 900 },
+  test: { include: ['tests/unit/**/*.test.ts'] },
 });
